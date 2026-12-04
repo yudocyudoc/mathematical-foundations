@@ -1,0 +1,65 @@
+name: MF-POC-01 - experimental discrimination
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mf-poc-01.yml'
+      - 'experiments/mf-poc-01/**'
+permissions:
+  contents: read
+jobs:
+  discriminate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve, calibrate and design experiment
+        run: |
+          node --version
+          node experiments/mf-poc-01/pilot.cjs
+      - name: Independent OpenModelica check
+        run: |
+          image=openmodelica/openmodelica:v1.27.1-minimal
+          docker pull "$image"
+          docker image inspect "$image" > results/image.json
+          docker run --rm "$image" omc --version > results/omc_version.txt
+          docker run --rm -v "$PWD/results:/work" -w /work "$image" omc run.mos | tee results/omc.log
+          test -s results/RivalExperiment_res.csv
+      - name: Compare solver outputs at observation times
+        run: |
+          python - <<'PY'
+          import csv,json,math,pathlib
+          d=pathlib.Path("results")
+          p=json.loads((d/"poc.json").read_text())
+          with (d/"RivalExperiment_res.csv").open() as f:
+              rows=list(csv.DictReader(f))
+          results=[]
+          for i,c in enumerate(p["cases"]):
+              errors=[]
+              for t,y in enumerate(c["y"]):
+                  candidates=[r for r in rows if abs(float(r["time"])-t)<1e-7]
+                  if not candidates: raise RuntimeError(f"missing time {t}")
+                  errors.append(max(abs(float(r[f"s{i}"])-y) for r in candidates))
+              results.append({"id":c["id"],"k":c["k"],"c":c["c"],"max_abs_error":max(errors),"pass":max(errors)<=0.01})
+          report={"criterion":"absolute error <= 0.01 at 21 observation times; exploratory independent solver check","cases":results}
+          (d/"solver_comparison.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert all(r["pass"] for r in results)
+          PY
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mf-poc-01-evidence
+          path: |
+            results/poc.json
+            results/RivalExperiment.mo
+            results/run.mos
+            results/RivalExperiment_res.csv
+            results/omc_version.txt
+            results/image.json
+            results/omc.log
+            results/solver_comparison.json
+          retention-days: 14
