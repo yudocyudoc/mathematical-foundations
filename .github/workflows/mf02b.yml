@@ -1,0 +1,154 @@
+name: MF-02B - public mathematical infrastructure smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mf02b.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pysd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire pinned public source
+        run: |
+          mkdir -p results
+          git clone --no-checkout https://github.com/SDXorg/test-models.git sources/test-models
+          git -C sources/test-models checkout --detach 21aab02739dc5187bc9564e4d3de14e575905d2f
+          git -C sources/test-models rev-parse HEAD > results/source_commit.txt
+          cp sources/test-models/LICENSE results/source_LICENSE.txt
+          git -C sources/test-models ls-tree -r HEAD > results/source_tree.txt
+      - name: Install and record environment
+        run: |
+          python -m pip install pysd==3.14.3 sympy networkx
+          python -m pip check
+          python -m pip freeze > results/requirements.lock.txt
+          python --version > results/python.txt
+      - name: Public model smoke and AMR inspection
+        run: |
+          python - <<'PY'
+          import dataclasses, hashlib, json, pathlib, traceback, math
+          import numpy as np
+          import pandas as pd
+          import pysd
+          from pysd.translators.vensim.vensim_file import VensimFile
+          root = pathlib.Path("sources/test-models")
+          out = pathlib.Path("results")
+          specs = [
+              ("teacup", "teacup.mdl", "output.csv", ["Teacup Temperature"], .125),
+              ("SIR", "SIR.mdl", "output.csv", ["Susceptible","Infectious","Recovered"], .03125),
+              ("simple_harmonic_oscillator", "simple_harmonic_oscillator.mdl", "output.tab", ["position","speed"], .01),
+              ("Roessler_Chaos", "roessler_chaos.mdl", "output.tab", ["x","y","z"], .03125),
+          ]
+          def encode(obj):
+              if dataclasses.is_dataclass(obj):
+                  return {"type": type(obj).__name__, "fields": {f.name: encode(getattr(obj,f.name)) for f in dataclasses.fields(obj)}}
+              if isinstance(obj, pathlib.Path):
+                  return {"path": str(obj)}
+              if isinstance(obj, np.ndarray):
+                  return {"dtype": str(obj.dtype), "shape": list(obj.shape), "values": encode(obj.tolist())}
+              if isinstance(obj, np.generic):
+                  return encode(obj.item())
+              if isinstance(obj, (tuple,list)):
+                  return [encode(x) for x in obj]
+              if isinstance(obj, dict):
+                  if not all(isinstance(k,str) for k in obj):
+                      raise TypeError("non-string mapping keys")
+                  return {k: encode(v) for k,v in obj.items()}
+              if isinstance(obj, float) and not math.isfinite(obj):
+                  return {"nonfinite": str(obj)}
+              if obj is None or isinstance(obj,(str,int,float,bool)):
+                  return obj
+              raise TypeError(f"Unsupported AMR object: {type(obj).__name__}")
+          def save(path, obj):
+              path.write_text(json.dumps(obj, indent=2, allow_nan=False), encoding="utf-8")
+          report = []
+          for name, mdl, ref, cols, dt in specs:
+              base = root / "samples" / name
+              m, r = base / mdl, base / ref
+              row = {"model": name, "source_sha256": hashlib.sha256(m.read_bytes()).hexdigest(),
+                     "reference_sha256": hashlib.sha256(r.read_bytes()).hexdigest(),
+                     "criterion": "abs(error) <= 5e-6 * max(1, abs(reference)); exploratory"}
+              try:
+                  vf = VensimFile(m)
+                  vf.parse()
+                  amr = vf.get_abstract_model()
+                  save(out / (name + "_amr.json"), encode(amr))
+                  row["amr"] = "serialized"
+              except Exception:
+                  row["amr"] = "error"
+                  row["amr_error"] = traceback.format_exc()
+              try:
+                  expected = pd.read_csv(r, sep="\t" if ref.endswith(".tab") else ",")
+                  expected.columns = expected.columns.str.strip()
+                  model = pysd.read_vensim(str(m))
+                  actual = model.run(return_columns=cols)
+                  times = expected["Time"].to_numpy(dtype=float)
+                  observed_times = actual.index.to_numpy(dtype=float)
+                  if len(actual) != len(expected):
+                      raise ValueError(f"row count: {len(actual)} != {len(expected)}")
+                  # Exported Vensim times are rounded. This gate checks row alignment,
+                  # not interpolation, and is kept separate from state tolerances.
+                  if not np.allclose(observed_times,times,rtol=5e-6,atol=5e-6):
+                      raise ValueError("time grid mismatch")
+                  a = actual[cols].to_numpy(dtype=float)
+                  b = expected[cols].to_numpy(dtype=float)
+                  if not (np.isfinite(a).all() and np.isfinite(b).all()):
+                      raise ValueError("nonfinite state/reference values")
+                  e = np.abs(a-b)
+                  ok = e <= 5e-6 * np.maximum(1,np.abs(b))
+                  row.update(simulation="executed", rows=len(actual), values=int(e.size),
+                             within_tolerance=int(ok.sum()), max_abs_error=float(e.max()),
+                             rmse=float(np.sqrt(np.mean(e**2))),
+                             comparison="pass" if ok.all() else "discrepancy")
+                  actual.to_csv(out / (name + "_simulated.csv"), index_label="Time")
+              except Exception:
+                  row["simulation"] = "error"
+                  row["simulation_error"] = traceback.format_exc()
+              report.append(row)
+              save(out / "smoke_results.json", report)
+          print(json.dumps(report,indent=2))
+          if any(r["simulation"] == "error" or r["amr"] == "error" for r in report):
+              raise SystemExit(1)
+          PY
+      - name: Upload smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mf02b-pysd
+          path: results/
+          retention-days: 14
+          if-no-files-found: warn
+
+  simlin-install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify package installation and import
+        run: |
+          mkdir -p results
+          python -m pip install pysimlin==0.8.5
+          python -m pip check
+          python -m pip freeze > results/requirements.lock.txt
+          python -c 'import simlin; import importlib.metadata as m; print(m.version("pysimlin")); print(simlin.__file__)' > results/import.txt
+      - name: Upload installation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mf02b-simlin-install
+          path: results/
+          retention-days: 14
+          if-no-files-found: warn
