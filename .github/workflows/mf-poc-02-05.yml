@@ -1,0 +1,99 @@
+name: MF-POC-02-05 - composition and abstention
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mf-poc-02-05.yml'
+      - 'experiments/mf-poc-02-05/**'
+permissions:
+  contents: read
+jobs:
+  synthetic-suite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run development suite
+        run: |
+          node --version
+          node experiments/mf-poc-02-05/suite.cjs
+      - name: Check outcomes and generate independent solver cases
+        run: |
+          python - <<'PY'
+          import json, pathlib, math
+          d=pathlib.Path("results")
+          r=json.loads((d/"suite.json").read_text())
+          by={a["id"]:a for a in r["results"]}
+          ids=lambda xs:[x["id"] for x in xs]
+          checks={
+            "known":ids(by["POC02"]["final"])==["A"],
+            "composition":not by["POC03"]["initialBase"] and ids(by["POC03"]["final"])==["C+I"],
+            "outside_library":by["POC04"]["verdict"]=="ABSTAIN_NO_COMPATIBLE_CANDIDATE",
+            "stock_ambiguity":ids(by["POC05"]["stockConfirmed"])==["C","E"],
+            "gross_breaks_ambiguity":ids(by["POC05"]["final"])==["E"]
+          }
+          (d/"checks.json").write_text(json.dumps(checks,indent=2))
+          assert all(checks.values()), checks
+          cases=[]
+          declarations=[]
+          equations=[]
+          for a in r["results"]:
+              for obs in a["observations"]:
+                  i=len(cases); x=f"x{i}"; f=f"f{i}"; g=f"g{i}"
+                  delta=f"(100-{x})"
+                  if a["id"]=="POC02":
+                      expr=f"0.125*{delta}"; loss="0"; turnover=0
+                  elif a["id"]=="POC03":
+                      expr=f"min(3,max(-3,0.1*{delta}))"; loss=f"0.005*{x}"; turnover=0
+                  elif a["id"]=="POC04":
+                      expr=f"0.1*{delta}/(1+({delta}/20)^2)"; loss="0"; turnover=0
+                  else:
+                      expr=f"min(3,max(-3,0.1*{delta}))"; loss="0"; turnover=20
+                  declarations.extend([f"  Real {x}(start={obs['x0']}, fixed=true);",f"  Real {f};",f"  Real {g};"])
+                  equations.extend([f"  {f} = {expr};",f"  der({x}) = {f}-({loss});",f"  {g} = abs({f})+({loss})+{turnover};"])
+                  channel=obs["channel"]
+                  y=[v-0.025*math.sin(1.73*t+0.19*obs["x0"]+(2 if channel=="gross" else 0)) for t,v in enumerate(obs["y"])]
+                  cases.append({"scenario":a["id"],"x0":obs["x0"],"channel":channel,"column":x if channel=="stock" else g,"expected":y})
+          (d/"independent_cases.json").write_text(json.dumps(cases,indent=2))
+          (d/"SuiteOracle.mo").write_text("model SuiteOracle\n"+"\n".join(declarations)+"\nequation\n"+"\n".join(equations)+"\nend SuiteOracle;\n")
+          (d/"run.mos").write_text('loadFile("SuiteOracle.mo");\ngetErrorString();\nsimulate(SuiteOracle,startTime=0,stopTime=20,numberOfIntervals=200,tolerance=1e-10,outputFormat="csv");\ngetErrorString();\n')
+          PY
+      - name: Independent OpenModelica oracle check
+        run: |
+          image=openmodelica/openmodelica:v1.27.1-minimal
+          docker pull "$image"
+          docker image inspect "$image" > results/image.json
+          docker run --rm "$image" omc --version > results/omc_version.txt
+          docker run --rm -v "$PWD/results:/work" -w /work "$image" omc run.mos | tee results/omc.log
+          test -s results/SuiteOracle_res.csv
+      - name: Compare numerical oracle trajectories
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,math
+          d=pathlib.Path("results")
+          cases=json.loads((d/"independent_cases.json").read_text())
+          with (d/"SuiteOracle_res.csv").open() as f:
+              rows=list(csv.DictReader(f))
+          out=[]
+          for c in cases:
+              errors=[]
+              for t,y in enumerate(c["expected"]):
+                  matching=[r for r in rows if abs(float(r["time"])-t)<1e-7]
+                  if not matching: raise RuntimeError(f"missing time {t}")
+                  vals=[float(r[c["column"]]) for r in matching]
+                  assert all(math.isfinite(v) for v in vals)
+                  errors.append(max(abs(v-y) for v in vals))
+              out.append({k:v for k,v in c.items() if k!="expected"}|{"max_abs_error":max(errors),"pass":max(errors)<=0.01})
+          (d/"solver_comparison.json").write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          assert all(x["pass"] for x in out)
+          PY
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mf-poc-02-05-evidence
+          path: results/
+          retention-days: 14
