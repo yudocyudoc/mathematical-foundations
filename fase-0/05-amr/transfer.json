@@ -1,0 +1,161 @@
+[
+  {
+    "id": "N01",
+    "source": "sdmr",
+    "path": "model analysis/loop impact/Buildings LI All.mdl",
+    "blob": "9d69b36824af63a2a0a79c4c3d6287ed3d5b46",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Business Structures",
+          "Business Construction",
+          "Business Demolition"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Business Structures",
+          "Business Construction",
+          "Business Demolition"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N02",
+    "source": "sdmr",
+    "path": "tidyverse/sdr_paper2/vensim/BusinessStructures.mdl",
+    "blob": "12bfe8138ca71544119e2300ddef70dff718ceb9",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Business Structures",
+          "Business Construction",
+          "Business Demolition"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Business Structures",
+          "Business Construction",
+          "Business Demolition"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N03",
+    "source": "sdmr",
+    "path": "pysd2r/pysd2r_scripts/models/Population.mdl",
+    "blob": "201c7f4eed6e4f67c8a44fc9037c62bd97c9cd8b",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "N04",
+    "source": "sdmr",
+    "path": "pysd2r/pysd2r_scripts/models/TimeSeriesTest.mdl",
+    "blob": "567ea62b382faee07872102cd6330d882c2763fb",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "N05",
+    "source": "sdmr",
+    "path": "models/08 Additional/04 School Closures/School Closure Initial Model.mdl",
+    "blob": "cc562b6801f23271ed5e0d4fdf431bf8cb542144",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Ia",
+          "AIR",
+          "ARR"
+        ],
+        [
+          "Iy",
+          "YIR",
+          "YRR"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Ia",
+          "AIR",
+          "ARR"
+        ],
+        [
+          "Iy",
+          "YIR",
+          "YRR"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N06",
+    "source": "sdmr",
+    "path": "archive 2015/05 Lecture/Vensim/UniversityModelTwo.mdl",
+    "blob": "503213d744603835dd6b578f344f8328030eddd9",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "University One",
+          "Registrations One",
+          "Graduations One"
+        ],
+        [
+          "University Two",
+          "Registrations Two",
+          "Graduations Two"
+        ]
+      ],
+      "local_drain": [
+        [
+          "University One",
+          "Registrations One",
+          "Graduations One"
+        ],
+        [
+          "University Two",
+          "Registrations Two",
+          "Graduations Two"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "N07",
+    "source": "sdmr",
+    "path": "reader/Models/07 Adjustment/SMS.mdl",
+    "blob": "173895941659ba65eb6ac9e8246953f8102af0ee",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "N08",
+    "source": "sdx",
+    "path": "tests/smooth/test_smooth.mdl",
+    "blob": "d134d780b147ef4aa97570bf7f58a5aab91905b6",
+    "category": "technical_control",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    },
+    "native_expected": {
+      "SmoothStructure": 5
+    }
+  }
+]
