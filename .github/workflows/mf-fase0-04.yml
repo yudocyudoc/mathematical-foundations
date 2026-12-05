@@ -1,0 +1,41 @@
+name: MF Phase 0 batch diagnostic
+on:
+  push:
+    paths:
+      - 'fase-0/04-lote/**'
+      - '.github/workflows/mf-fase0-04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pysd==3.14.3 sympy==1.14.0 networkx==3.6.1
+      - uses: actions/checkout@v4
+        with:
+          repository: JimDuggan/SDMR
+          ref: 89bbfe65c25db5bcca511c10ef6527c8ebe35696
+          path: sdmr
+      - uses: actions/checkout@v4
+        with:
+          repository: SDXorg/test-models
+          ref: 21aab02739dc5187bc9564e4d3de14e575905d2f
+          path: sdx
+      - run: |
+          python fase-0/04-lote/run.py
+          cp sdmr/LICENSE fase-0/04-lote/evidence/LICENSE_SDMR.txt
+          cp sdx/LICENSE fase-0/04-lote/evidence/LICENSE_SDX.txt
+          cp fase-0/04-lote/{corpus.json,protocol.md,run.py} fase-0/04-lote/evidence/
+          pip freeze > fase-0/04-lote/evidence/requirements-resolved.txt
+          (cd fase-0/04-lote/evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mf-fase0-04-evidence
+          path: fase-0/04-lote/evidence/

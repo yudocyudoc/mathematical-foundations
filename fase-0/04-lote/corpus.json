@@ -1,0 +1,415 @@
+[
+  {
+    "id": "D01",
+    "source": "sdmr",
+    "path": "archive 2015/01 Lecture/Vensim/Integration.mdl",
+    "blob": "67959e1711492fb13739502741ad2a0e8697618c",
+    "name": "Integration",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D02",
+    "source": "sdmr",
+    "path": "archive 2015/03 Lecture/Vensim/Capital.mdl",
+    "blob": "2b3631de4ef7085af9a3daec6e2708b7c513f56d",
+    "name": "Capital",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Capital",
+          "Investment",
+          "Depreciation"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Capital",
+          "Investment",
+          "Depreciation",
+          "1/Depreciation Fraction"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D03",
+    "source": "sdmr",
+    "path": "archive 2015/03 Lecture/Vensim/Fractional Decrease.mdl",
+    "blob": "bdfdaac8072b4ca0e919c5a776a99286807f48a7",
+    "name": "Fractional Decrease",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D04",
+    "source": "sdmr",
+    "path": "archive 2015/03 Lecture/Vensim/FractionalIncrease.mdl",
+    "blob": "5a316e5557a5f4ac969abe289ac80f24283045f9",
+    "name": "FractionalIncrease",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D05",
+    "source": "sdmr",
+    "path": "archive 2015/03 Lecture/Vensim/StudentStaffModel.mdl",
+    "blob": "2346d3cf8fb57e976949c8f16ad10522829d7a02",
+    "name": "StudentStaffModel",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "University One",
+          "Registrations One",
+          "Graduations One"
+        ],
+        [
+          "University Two",
+          "Registrations Two",
+          "Graduations Two"
+        ]
+      ],
+      "local_drain": [
+        [
+          "University One",
+          "Registrations One",
+          "Graduations One",
+          "4"
+        ],
+        [
+          "University Two",
+          "Registrations Two",
+          "Graduations Two",
+          "4"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D06",
+    "source": "sdmr",
+    "path": "archive 2015/03 Lecture/Vensim/University Competition.mdl",
+    "blob": "4f5d88bdb0ca957863f3fcc0ce12b7ef2b38c17b",
+    "name": "University Competition",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "University One",
+          "Arriving One",
+          "Exit One"
+        ],
+        [
+          "University Two",
+          "Arriving Two",
+          "Exit Two"
+        ],
+        [
+          "University Four",
+          "Arriving Four",
+          "Exit Four"
+        ]
+      ],
+      "local_drain": [
+        [
+          "University One",
+          "Arriving One",
+          "Exit One",
+          "4"
+        ],
+        [
+          "University Two",
+          "Arriving Two",
+          "Exit Two",
+          "4"
+        ],
+        [
+          "University Four",
+          "Arriving Four",
+          "Exit Four",
+          "4"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D07",
+    "source": "sdmr",
+    "path": "archive 2015/04 Lecture/Vensim/High Level.mdl",
+    "blob": "a0275c1c3bd1d34dc0c2cdddd041c909f2992fae",
+    "name": "High Level",
+    "category": "incomplete_template",
+    "reference": {
+      "P01": null,
+      "local_drain": null
+    }
+  },
+  {
+    "id": "D08",
+    "source": "sdmr",
+    "path": "archive 2015/05 Lecture/Vensim/Adjustment.mdl",
+    "blob": "98894d3594efa00754964cfac3e4d7c5e47d30fa",
+    "name": "Adjustment",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D09",
+    "source": "sdmr",
+    "path": "models/03 Chapter/Vensim/01 S Shaped Growth.mdl",
+    "blob": "67a1b58712bee58c352783c3462ebea73c506b26",
+    "name": "S Shaped Growth",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D10",
+    "source": "sdmr",
+    "path": "models/03 Chapter/Vensim/02 Solow.mdl",
+    "blob": "4951198637c6decb25fff611e998f6d94faf1f8f",
+    "name": "Solow",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Machines",
+          "Investment",
+          "Depreciation"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Machines",
+          "Investment",
+          "Depreciation",
+          "1/Depreciation Fraction"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D11",
+    "source": "sdmr",
+    "path": "models/03 Chapter/Vensim/03 Overshoot.mdl",
+    "blob": "baf305ea1a045d000224cf02f24b117600e02da8",
+    "name": "Overshoot",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Capital",
+          "Investment",
+          "Depreciation"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Capital",
+          "Investment",
+          "Depreciation",
+          "1/Depreciation Rate"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D12",
+    "source": "sdmr",
+    "path": "models/04 Chapter/Extra Examples/FixedDelay.mdl",
+    "blob": "f9b00ec43aef66d50526cbda97509cad3554ee01",
+    "name": "FixedDelay",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Material in Transit",
+          "Inflow",
+          "Outflow"
+        ]
+      ],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D13",
+    "source": "sdmr",
+    "path": "models/08 Additional/05 Retailer Beer Game/Retailer.mdl",
+    "blob": "bfdb854875b355066d926e26b94625963b019928",
+    "name": "Retailer",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Stock",
+          "Acquisition Rate",
+          "Shipment Rate"
+        ],
+        [
+          "Supply Line",
+          "Order Rate",
+          "Acquisition Rate"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Supply Line",
+          "Order Rate",
+          "Acquisition Rate",
+          "Delivery Delay"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "D14",
+    "source": "sdmr",
+    "path": "lectures/CT561/models/02 Lecture/Department Store.mdl",
+    "blob": "9c7fab8ad4e5e7932e67901193794974e2ac563d",
+    "name": "Department Store",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "People in Store",
+          "Entering",
+          "Leaving"
+        ]
+      ],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D15",
+    "source": "sdmr",
+    "path": "models/08 Additional/03 Sensitivity Examples/WorldModel.mdl",
+    "blob": "ad33651b1fac9931b6482ec13a63445b57b1d21e",
+    "name": "WorldModel",
+    "category": "published_model",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "D16",
+    "source": "sdmr",
+    "path": "pysd2r/pysd2r_scripts/models/Energy.mdl",
+    "blob": "6f839d704d82c8a080f4fde58c4dd68218494e10",
+    "name": "Energy",
+    "category": "published_model",
+    "reference": {
+      "P01": [
+        [
+          "Number of AFV Charging Stations",
+          "New charging stations",
+          "Discarded charging stations"
+        ],
+        [
+          "Adopters AFV",
+          "AFV Adoption Rate",
+          "AFV discards"
+        ],
+        [
+          "Adopters ICE",
+          "ICE Adoption rate",
+          "ICE discards"
+        ],
+        [
+          "Potential Adopters of AFV",
+          "AFV opted",
+          "AFV Adoption Rate"
+        ],
+        [
+          "Potential Adopters of ICE",
+          "ICE opted",
+          "ICE Adoption rate"
+        ]
+      ],
+      "local_drain": [
+        [
+          "Number of AFV Charging Stations",
+          "New charging stations",
+          "Discarded charging stations",
+          "Average life time of charging stations"
+        ],
+        [
+          "Adopters AFV",
+          "AFV Adoption Rate",
+          "AFV discards",
+          "AFV life time"
+        ],
+        [
+          "Adopters ICE",
+          "ICE Adoption rate",
+          "ICE discards",
+          "ICE life time"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "S01",
+    "source": "sdx",
+    "path": "samples/Population/Subscripted Population Model.mdl",
+    "blob": "022e5c2bb90355f1fe159bea6f618a73fec1051d",
+    "name": "Subscripted Population",
+    "category": "published_model",
+    "reference": {
+      "P01": null,
+      "local_drain": null
+    }
+  },
+  {
+    "id": "S02",
+    "source": "sdx",
+    "path": "samples/bpowers-hares_and_lynxes_modules/model.xmile",
+    "blob": "9f9a7829dc81b1a4914d4555c915c30b75451331",
+    "name": "Hares and Lynxes modules",
+    "category": "published_model",
+    "reference": {
+      "P01": null,
+      "local_drain": null
+    }
+  },
+  {
+    "id": "S03",
+    "source": "sdx",
+    "path": "tests/delay_xmile/test_delay_xmile.xmile",
+    "blob": "4e64cf3478dd20cad64a9f719487328d90464de7",
+    "name": "XMILE delay test",
+    "category": "technical_control",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  },
+  {
+    "id": "S04",
+    "source": "sdx",
+    "path": "tests/smooth_and_stock/test_smooth_and_stock.xmile",
+    "blob": "f6f0f2454af62aa8d19fea7d3674b3336019f1a8",
+    "name": "XMILE smooth test",
+    "category": "technical_control",
+    "reference": {
+      "P01": [],
+      "local_drain": []
+    }
+  }
+]
