@@ -1,0 +1,3 @@
+# Incidencia del primer run
+
+Run 47504398203: regresión terminó (P01 17/17, drenaje 12/12); transferencia abortó antes de analizar N01 por error de transcripción del hash de origen: 9d69b36824af63a2a0a79c4c3d6287ed3d5b46 (38 caracteres). SHA correcto confirmado tanto en el log de checkout/lectura de bytes como en el conector del commit fijado: 9d69b36824af63a2a0a79c4c3d6287ed3d3d5b46 (40 caracteres). Se corrige exclusivamente el campo blob N01; no se modifica código, predicados, fuentes ni anotaciones. Se conserva el run fallido.
