@@ -30,3 +30,6 @@ Inspección inicial realizada: cinco patrones documentados de Hines v2.03 y siet
 
 
 Actualización: [02 — Primer reconocedor determinista](02-primer-reconocedor.md). Piloto local P01/P03 en SIR/Workforce ejecutado; 7/7 correspondencias provisionales, sin positivos completos P03. Pendiente evaluación independiente y publicación del código reproducible.
+
+
+Actualización: [03 — Diagnóstico en nueva fuente](03-diagnostico-nueva-fuente.md). V02 recuperó 1/4; tras reparación determinista v03, 4/4 y 7 correspondencias anteriores preservadas. Resultado de desarrollo, no evaluación independiente.
