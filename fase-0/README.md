@@ -27,3 +27,6 @@ Reutilizar MF-0001/MF-02 como insumos de ingeniería, no como evidencia de éxit
 
 ## Estado
 Inspección inicial realizada: cinco patrones documentados de Hines v2.03 y siete modelos públicos revisados manualmente. Ver [01 — Inspección inicial](01-inspeccion-inicial.md). Las correspondencias son provisionales, no gold. Pendientes: revisión de diagramas originales, IR validado, referencia de roles independiente, matcher y resultados. Ningún experimento de matching nuevo ejecutado.
+
+
+Actualización: [02 — Primer reconocedor determinista](02-primer-reconocedor.md). Piloto local P01/P03 en SIR/Workforce ejecutado; 7/7 correspondencias provisionales, sin positivos completos P03. Pendiente evaluación independiente y publicación del código reproducible.
