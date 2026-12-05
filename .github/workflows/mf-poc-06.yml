@@ -1,0 +1,92 @@
+name: MF-POC-06 - public model library
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mf-poc-06.yml'
+      - 'experiments/mf-poc-06/**'
+permissions:
+  contents: read
+jobs:
+  source-library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and record dependencies
+        run: |
+          mkdir -p results
+          python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0 pysd==3.14.3
+          python -m pip check
+          python -m pip freeze > results/requirements.lock.txt
+      - name: Reproduce four search variants
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          python experiments/mf-poc-06/poc06_all.py experiments/mf-poc-06/public_equations.jsonl
+          cp experiments/mf-poc-06/report_all.json results/
+      - name: Fetch pinned source models
+        run: |
+          git clone --no-checkout https://github.com/SDXorg/test-models.git sources/test-models
+          git -C sources/test-models checkout --detach 21aab02739dc5187bc9564e4d3de14e575905d2f
+          git -C sources/test-models rev-parse HEAD > results/source_commit.txt
+      - name: Cross-check derivative observations using one-step PySD Euler simulations
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          import numpy as np
+          import pysd
+          base=pathlib.Path('experiments/mf-poc-06')
+          sources={r['id']:r for r in map(json.loads,(base/'public_equations.jsonl').read_text().splitlines())}
+          report=json.loads(pathlib.Path('results/report_all.json').read_text())
+          names={
+            'teacup':['Teacup Temperature'],
+            'SIR':['Infectious','Recovered','Susceptible'],
+            'Roessler':['x','y','z'],
+            'oscillator':['position','speed'],
+            'Lotka_Volterra':['Predators','Prey'],
+            'pendulum':['Angular Position','Angular Velocity']
+          }
+          dt=0.015625
+          tolerance=1e-7
+          out=[]
+          for case in report['targets']:
+              target=case['target']
+              src=sources[target]['source']
+              path=pathlib.Path('sources/test-models')/src['path']
+              b=path.read_bytes()
+              assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==src['git_blob_reported'], target
+              m=pysd.read_vensim(str(path))
+              obs=case['observations']
+              scale=np.array(obs['scale'])
+              rates=np.array(obs['rate_scale'])
+              columns=names[target]
+              errors=[]
+              for group in ('local','grid','hold'):
+                  for z,y in zip(obs[group],obs['y_'+group]):
+                      x=np.array(z)*scale
+                      frame=m.run(return_columns=columns,return_timestamps=[0.,dt],initial_condition=(0.,dict(zip(columns,map(float,x)))),time_step=dt,saveper=dt,final_time=dt)
+                      assert len(frame)==2 and np.allclose(frame.index.to_numpy(dtype=float),[0.,dt],rtol=0,atol=1e-12)
+                      v=frame[columns].to_numpy(dtype=float)
+                      assert np.allclose(v[0],x,rtol=1e-12,atol=1e-12)
+                      rate=(v[1]-v[0])/dt/scale/rates
+                      e=float(np.max(np.abs(rate-np.array(y))))
+                      assert np.isfinite(e)
+                      errors.append(e)
+              out.append({'target':target,'points':len(errors),'max_abs_normalized_rate_error':max(errors),'pass':max(errors)<=tolerance,'source_sha256':hashlib.sha256(b).hexdigest()})
+              pathlib.Path('results/pysd_comparison.json').write_text(json.dumps(out,indent=2))
+          print(json.dumps(out,indent=2))
+          assert all(r['pass'] for r in out)
+          PY
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mf-poc-06-evidence
+          path: results/
+          retention-days: 14
