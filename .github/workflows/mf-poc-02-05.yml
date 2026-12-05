@@ -95,5 +95,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mf-poc-02-05-evidence
-          path: results/
+          path: |
+            results/suite.json
+            results/checks.json
+            results/independent_cases.json
+            results/SuiteOracle.mo
+            results/run.mos
+            results/SuiteOracle_res.csv
+            results/omc_version.txt
+            results/image.json
+            results/omc.log
+            results/solver_comparison.json
           retention-days: 14
