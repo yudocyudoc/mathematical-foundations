@@ -1,0 +1,808 @@
+{
+  "pysd": "3.14.3",
+  "matcher_sha256": "e4c873978cff135523a0c68106b725b0ee17254fe0ef3988e3a50295b9b98f4c",
+  "rows": [
+    {
+      "id": "D01",
+      "source": "sdmr",
+      "path": "archive 2015/01 Lecture/Vensim/Integration.mdl",
+      "blob": "67959e1711492fb13739502741ad2a0e8697618c",
+      "name": "Integration",
+      "category": "published_model",
+      "sha256": "ca2d25b2dd4042e1f82ca9d29088fc59748e6692deaa62eed30ff6a0090d499a",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 2,
+        "AbstractComponent": 6,
+        "ArithmeticStructure": 1,
+        "ReferenceStructure": 3,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 6,
+      "projection": "ok",
+      "matcher": "abort",
+      "error": "ValueError: Unsupported expression: Name(id='time', ctx=Load())"
+    },
+    {
+      "id": "D02",
+      "source": "sdmr",
+      "path": "archive 2015/03 Lecture/Vensim/Capital.mdl",
+      "blob": "2b3631de4ef7085af9a3daec6e2708b7c513f56d",
+      "name": "Capital",
+      "category": "published_model",
+      "sha256": "9ea31a0150bf2f958d679facec4582739a4f2666942c1770f8bc5d2ea8d8bf5a",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 5,
+        "AbstractComponent": 9,
+        "IntegStructure": 1,
+        "ArithmeticStructure": 4,
+        "ReferenceStructure": 8,
+        "CallStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 9,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [
+        {
+          "pattern": "P01",
+          "roles": [
+            "Capital",
+            "Investment",
+            "Depreciation",
+            null
+          ],
+          "status": "local_balance_match"
+        }
+      ],
+      "P01": {
+        "expected": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "missing": [
+          [
+            "capital",
+            "investment",
+            "depreciation"
+          ]
+        ],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D03",
+      "source": "sdmr",
+      "path": "archive 2015/03 Lecture/Vensim/Fractional Decrease.mdl",
+      "blob": "bdfdaac8072b4ca0e919c5a776a99286807f48a7",
+      "name": "Fractional Decrease",
+      "category": "published_model",
+      "sha256": "4420a3353e07692333f90a6c972709972d3701d1d308e58226770d82140bd237",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 3,
+        "AbstractComponent": 7,
+        "IntegStructure": 1,
+        "ArithmeticStructure": 2,
+        "ReferenceStructure": 4,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 7,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [],
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D04",
+      "source": "sdmr",
+      "path": "archive 2015/03 Lecture/Vensim/FractionalIncrease.mdl",
+      "blob": "5a316e5557a5f4ac969abe289ac80f24283045f9",
+      "name": "FractionalIncrease",
+      "category": "published_model",
+      "sha256": "591fab69d3caa8101d816d3ebb714246e96419b5c8707bf19a188b768f0a49bc",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 3,
+        "AbstractComponent": 7,
+        "IntegStructure": 1,
+        "ReferenceStructure": 4,
+        "ArithmeticStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 7,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [],
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D05",
+      "source": "sdmr",
+      "path": "archive 2015/03 Lecture/Vensim/StudentStaffModel.mdl",
+      "blob": "2346d3cf8fb57e976949c8f16ad10522829d7a02",
+      "name": "StudentStaffModel",
+      "category": "published_model",
+      "sha256": "b69ea0d0d15afa3e3a425287adac61117e3dc2ed2942706774d509cb8c54aad4",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 14,
+        "AbstractComponent": 18,
+        "ArithmeticStructure": 15,
+        "CallStructure": 2,
+        "ReferenceStructure": 23,
+        "IntegStructure": 2,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 18,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [
+        {
+          "pattern": "P01",
+          "roles": [
+            "University One",
+            "Registrations One",
+            "Graduations One",
+            null
+          ],
+          "status": "local_balance_match"
+        },
+        {
+          "pattern": "P01",
+          "roles": [
+            "University Two",
+            "Registrations Two",
+            "Graduations Two",
+            null
+          ],
+          "status": "local_balance_match"
+        }
+      ],
+      "P01": {
+        "expected": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "missing": [
+          [
+            "university_one",
+            "registrations_one",
+            "graduations_one"
+          ],
+          [
+            "university_two",
+            "registrations_two",
+            "graduations_two"
+          ]
+        ],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D06",
+      "source": "sdmr",
+      "path": "archive 2015/03 Lecture/Vensim/University Competition.mdl",
+      "blob": "4f5d88bdb0ca957863f3fcc0ce12b7ef2b38c17b",
+      "name": "University Competition",
+      "category": "published_model",
+      "sha256": "d3ccffb43d45051bcbaa24b9c51fc497a254339540bfc7b147339c3e71c13f6c",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 22,
+        "AbstractComponent": 26,
+        "IntegStructure": 5,
+        "ArithmeticStructure": 20,
+        "ReferenceStructure": 45,
+        "CallStructure": 3,
+        "LogicStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 26,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "New Students",
+          "reason": "unsupported_ast LogicStructure"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "source": "sdmr",
+      "path": "archive 2015/04 Lecture/Vensim/High Level.mdl",
+      "blob": "a0275c1c3bd1d34dc0c2cdddd041c909f2992fae",
+      "name": "High Level",
+      "category": "incomplete_template",
+      "sha256": "78bca91e7b93fee72b93e567f87e9e0d8438496c3ddde6d9b6af98494c00c955",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 3,
+        "AbstractComponent": 7,
+        "CallStructure": 3,
+        "ReferenceStructure": 6,
+        "ArithmeticStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 7,
+      "projection": "ok",
+      "matcher": "abort",
+      "error": "ValueError: Unsupported expression: Call(func=Name(id='a_function_of', ctx=Load()), args=[], keywords=[])"
+    },
+    {
+      "id": "D08",
+      "source": "sdmr",
+      "path": "archive 2015/05 Lecture/Vensim/Adjustment.mdl",
+      "blob": "98894d3594efa00754964cfac3e4d7c5e47d30fa",
+      "name": "Adjustment",
+      "category": "published_model",
+      "sha256": "c7672506a7d7c23f6589fdcadca8150f650c2b2289662d1a2d14cac78c7b4e4b",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 5,
+        "AbstractComponent": 9,
+        "ArithmeticStructure": 3,
+        "ReferenceStructure": 7,
+        "IntegStructure": 1,
+        "CallStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 9,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [],
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D09",
+      "source": "sdmr",
+      "path": "models/03 Chapter/Vensim/01 S Shaped Growth.mdl",
+      "blob": "67a1b58712bee58c352783c3462ebea73c506b26",
+      "name": "S Shaped Growth",
+      "category": "published_model",
+      "sha256": "4995f146467c2e67d7e126fdb8a307036134f1ee210358032d0678ceb35ee86c",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 8,
+        "AbstractComponent": 12,
+        "ArithmeticStructure": 5,
+        "ReferenceStructure": 10,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 12,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [],
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D10",
+      "source": "sdmr",
+      "path": "models/03 Chapter/Vensim/02 Solow.mdl",
+      "blob": "4951198637c6decb25fff611e998f6d94faf1f8f",
+      "name": "Solow",
+      "category": "published_model",
+      "sha256": "2dea9915b4df60bba98ed8f79aef2f59810b9b1708067a0c81717686cd20f331",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 7,
+        "AbstractComponent": 11,
+        "ArithmeticStructure": 4,
+        "ReferenceStructure": 10,
+        "CallStructure": 1,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 11,
+      "projection": "ok",
+      "matcher": "abort",
+      "error": "ValueError: Unsupported expression: Call(func=Name(id='sqrt', ctx=Load()), args=[Name(id='v5', ctx=Load())], keywords=[])"
+    },
+    {
+      "id": "D11",
+      "source": "sdmr",
+      "path": "models/03 Chapter/Vensim/03 Overshoot.mdl",
+      "blob": "baf305ea1a045d000224cf02f24b117600e02da8",
+      "name": "Overshoot",
+      "category": "published_model",
+      "sha256": "fe60e35e72fd3b83e106e4f3e0bdbef3aa0b3886171bfe70662a5d48146eebea",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 17,
+        "AbstractComponent": 21,
+        "CallStructure": 2,
+        "ReferenceStructure": 24,
+        "ArithmeticStructure": 10,
+        "IntegStructure": 2,
+        "InlineLookupsStructure": 1,
+        "LookupsStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 21,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "Extraction Efficiency Per Unit Capital",
+          "reason": "unsupported_ast InlineLookupsStructure"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "source": "sdmr",
+      "path": "models/04 Chapter/Extra Examples/FixedDelay.mdl",
+      "blob": "f9b00ec43aef66d50526cbda97509cad3554ee01",
+      "name": "FixedDelay",
+      "category": "published_model",
+      "sha256": "e032cf6e780a585164b371fcd776bc1bd47d66c2ba1d98f8878853d6e5914688",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 4,
+        "AbstractComponent": 8,
+        "ArithmeticStructure": 2,
+        "CallStructure": 1,
+        "ReferenceStructure": 6,
+        "IntegStructure": 1,
+        "DelayFixedStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 8,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "Outflow",
+          "reason": "unsupported_ast DelayFixedStructure"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "source": "sdmr",
+      "path": "models/08 Additional/05 Retailer Beer Game/Retailer.mdl",
+      "blob": "bfdb854875b355066d926e26b94625963b019928",
+      "name": "Retailer",
+      "category": "published_model",
+      "sha256": "b05d4164d90133bb9cf3803c1c6bffb33990771f9f2deefe26392ceb1521d62c",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 23,
+        "AbstractComponent": 27,
+        "ArithmeticStructure": 16,
+        "ReferenceStructure": 34,
+        "IntegStructure": 3,
+        "CallStructure": 3,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 27,
+      "projection": "ok",
+      "matcher": "ok",
+      "matches": [
+        {
+          "pattern": "P01",
+          "roles": [
+            "Stock",
+            "Acquisition Rate",
+            "Shipment Rate",
+            null
+          ],
+          "status": "local_balance_match"
+        },
+        {
+          "pattern": "P01",
+          "roles": [
+            "Supply Line",
+            "Order Rate",
+            "Acquisition Rate",
+            null
+          ],
+          "status": "local_balance_match"
+        },
+        {
+          "pattern": "P03",
+          "roles": [
+            "Supply Line",
+            "Order Rate",
+            "Acquisition Rate",
+            "Delivery Delay"
+          ],
+          "status": "initial_match",
+          "initial_actual": "400",
+          "initial_expected": "400",
+          "law_proof": "0",
+          "time_role": {
+            "kind": "source_parameter",
+            "parameter": "Delivery Delay",
+            "nominal_value": "4"
+          }
+        }
+      ],
+      "P01": {
+        "expected": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      },
+      "local_drain": {
+        "expected": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    {
+      "id": "D14",
+      "source": "sdmr",
+      "path": "lectures/CT561/models/02 Lecture/Department Store.mdl",
+      "blob": "9c7fab8ad4e5e7932e67901193794974e2ac563d",
+      "name": "Department Store",
+      "category": "published_model",
+      "sha256": "a7c685fbba6e0fe2bf27036504321db0518019343ff8f9b188f51e1915287366",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 4,
+        "AbstractComponent": 8,
+        "InlineLookupsStructure": 2,
+        "ReferenceStructure": 7,
+        "LookupsStructure": 2,
+        "ArithmeticStructure": 2,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 8,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "Entering",
+          "reason": "unsupported_ast InlineLookupsStructure"
+        },
+        {
+          "element": "Leaving",
+          "reason": "unsupported_ast InlineLookupsStructure"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "source": "sdmr",
+      "path": "models/08 Additional/03 Sensitivity Examples/WorldModel.mdl",
+      "blob": "ad33651b1fac9931b6482ec13a63445b57b1d21e",
+      "name": "WorldModel",
+      "category": "published_model",
+      "sha256": "ff0757c4f8454456375ebd26167bae20623dae485dd439fbd564563ad5bcd5f0",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 6,
+        "AbstractComponent": 10,
+        "CallStructure": 1,
+        "ReferenceStructure": 9,
+        "LogicStructure": 3,
+        "ArithmeticStructure": 2,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 10,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "Growth Fraction",
+          "reason": "unsupported_ast LogicStructure"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "source": "sdmr",
+      "path": "pysd2r/pysd2r_scripts/models/Energy.mdl",
+      "blob": "6f839d704d82c8a080f4fde58c4dd68218494e10",
+      "name": "Energy",
+      "category": "published_model",
+      "sha256": "b3d6ac7d72ac3fc2bd71e8802248ea892bc91eacb8ba0846341469622fc028cb",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 70,
+        "AbstractComponent": 74,
+        "ArithmeticStructure": 49,
+        "CallStructure": 2,
+        "ReferenceStructure": 109,
+        "IntegStructure": 8,
+        "DelayStructure": 2,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 74,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "Lagged Effect of price on Attractiveness of ICE",
+          "reason": "unsupported_ast DelayStructure"
+        },
+        {
+          "element": "lagged effect of price on attractiveness on AFV",
+          "reason": "unsupported_ast DelayStructure"
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "source": "sdx",
+      "path": "samples/Population/Subscripted Population Model.mdl",
+      "blob": "022e5c2bb90355f1fe159bea6f618a73fec1051d",
+      "name": "Subscripted Population",
+      "category": "published_model",
+      "sha256": "c553f159e186d73633992b38bef3707f7e8454651987e3c93a18e185be596fe0",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractSubscriptRange": 1,
+        "AbstractElement": 6,
+        "AbstractComponent": 10,
+        "DelayNStructure": 1,
+        "ReferenceStructure": 10,
+        "SubscriptsReferenceStructure": 7,
+        "ArithmeticStructure": 3,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 10,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "reason": "subscript_ranges"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "source": "sdx",
+      "path": "samples/bpowers-hares_and_lynxes_modules/model.xmile",
+      "blob": "9f9a7829dc81b1a4914d4555c915c30b75451331",
+      "name": "Hares and Lynxes modules",
+      "category": "published_model",
+      "sha256": "51fc5f9013fa69cfc9d4561e873ab2fb38c54ebecd899134a2b6008cd4793063",
+      "frontend": "abort",
+      "error": "ParseError: Rule 'expr_type' didn't match at '{Enter equation for ' (line 1, column 1)."
+    },
+    {
+      "id": "S03",
+      "source": "sdx",
+      "path": "tests/delay_xmile/test_delay_xmile.xmile",
+      "blob": "4e64cf3478dd20cad64a9f719487328d90464de7",
+      "name": "XMILE delay test",
+      "category": "technical_control",
+      "sha256": "305c4cc7202be546f858edb226f508a71d4f1226d8f7a104d7897329a8ce6eec",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 8,
+        "AbstractComponent": 12,
+        "ArithmeticStructure": 4,
+        "ReferenceStructure": 14,
+        "DelayFixedStructure": 5,
+        "CallStructure": 1,
+        "IntegStructure": 1,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 12,
+      "xml_model_count": 1,
+      "xml_module_count": 0,
+      "projection": "blocked",
+      "projection_errors": [
+        {
+          "element": "Converter 2",
+          "reason": "unsupported_ast DelayFixedStructure"
+        },
+        {
+          "element": "Delay Stock 1",
+          "reason": "unsupported_ast DelayFixedStructure"
+        },
+        {
+          "element": "Delay Stock 1 0",
+          "reason": "unsupported_ast DelayFixedStructure"
+        },
+        {
+          "element": "Delay Flow 2",
+          "reason": "unsupported_ast DelayFixedStructure"
+        },
+        {
+          "element": "Delay Flow 2 20",
+          "reason": "unsupported_ast DelayFixedStructure"
+        },
+        {
+          "element": "Stock 1",
+          "reason": "nonnegative_stock_semantics"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "source": "sdx",
+      "path": "tests/smooth_and_stock/test_smooth_and_stock.xmile",
+      "blob": "f6f0f2454af62aa8d19fea7d3674b3336019f1a8",
+      "name": "XMILE smooth test",
+      "category": "technical_control",
+      "sha256": "60e9933ab52f88842ee66ba859a7f6c7cac2c5292852f416c2f80155fe952233",
+      "frontend": "ok",
+      "amr": "ok",
+      "ast_types": {
+        "AbstractModel": 1,
+        "AbstractSection": 1,
+        "AbstractElement": 4,
+        "AbstractComponent": 8,
+        "SmoothStructure": 2,
+        "IntegStructure": 1,
+        "ReferenceStructure": 2,
+        "AbstractControlElement": 4
+      },
+      "sections": 1,
+      "elements": 8,
+      "projection": "blocked_invalid_xml",
+      "xml_strict_error": "unbound prefix: line 2, column 4"
+    }
+  ],
+  "P01_conditional": {
+    "expected": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 0
+  },
+  "P01_pipeline_expected": 17,
+  "local_drain_conditional": {
+    "expected": 4,
+    "tp": 1,
+    "fp": 0,
+    "fn": 3
+  },
+  "local_drain_pipeline_expected": 12
+}

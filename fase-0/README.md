@@ -33,3 +33,6 @@ Actualización: [02 — Primer reconocedor determinista](02-primer-reconocedor.m
 
 
 Actualización: [03 — Diagnóstico en nueva fuente](03-diagnostico-nueva-fuente.md). V02 recuperó 1/4; tras reparación determinista v03, 4/4 y 7 correspondencias anteriores preservadas. Resultado de desarrollo, no evaluación independiente.
+
+
+Actualización: [04 — Lote original, resultados](04-resultados.md). PySD 19/20 AMR, v03 finaliza 7/20; recuperación provisional P01 5/17 y drenaje 1/12. Sin nueva versión de matcher. Próxima decisión: análisis local directo del AMR.
