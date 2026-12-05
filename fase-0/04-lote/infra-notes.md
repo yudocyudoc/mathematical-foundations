@@ -1,0 +1,3 @@
+# Incidencia de infraestructura del lote
+
+Run 47502929884: el código v03 pasó su hash, PySD se instaló y ambas fuentes fueron descargadas. El proceso abortó al revisar XML estricto por un prefijo sin declarar, después de que PySD aceptara el archivo con recuperación XML. Se conserva el run fallido. Corrección exclusiva del harness: capturar el error XML por archivo y continuar; mantener la distinción entre AMR obtenido y entrada XML inválida. También se corrige la clave de tipo de dataclass en serialización para no colisionar con el campo type de PySD. No cambia corpus, referencia, reglas v03, proyección algebraica ni métricas. No se observaron puntuaciones del primer run; no se genera nueva versión del matcher.

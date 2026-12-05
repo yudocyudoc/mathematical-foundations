@@ -12,7 +12,7 @@ spec=importlib.util.spec_from_file_location('matcher_v03',out/'matcher_v03.py')
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 def norm(s):return re.sub(r'\s+','_',s.strip().strip('"').lower())
 def pack(x):
-    if dataclasses.is_dataclass(x):return {'type':type(x).__name__,**{f.name:pack(getattr(x,f.name)) for f in dataclasses.fields(x)}}
+    if dataclasses.is_dataclass(x):return {'__class__':type(x).__name__,**{f.name:pack(getattr(x,f.name)) for f in dataclasses.fields(x)}}
     if isinstance(x,pathlib.Path):return str(x)
     if isinstance(x,dict):return {str(k):pack(v) for k,v in x.items()}
     if isinstance(x,(list,tuple)):return [pack(v) for v in x]
@@ -72,7 +72,7 @@ def project(am):
     return {'raw':raw,'controls':controls,'source':{}},[]
 def astcounts(x,c):
     if isinstance(x,dict):
-        if 'type' in x and isinstance(x['type'],str):c[x['type']]+=1
+        if '__class__' in x:c[x['__class__']]+=1
         for v in x.values():astcounts(v,c)
     elif isinstance(x,list):
         for v in x:astcounts(v,c)
@@ -100,7 +100,9 @@ for item in json.loads((root/'corpus.json').read_text()):
     except Exception as e:
         row.setdefault('frontend','abort');row['error']=type(e).__name__+': '+str(e)[:400];continue
     if p.suffix.lower()!='.mdl':
-        xml=ET.parse(p).getroot()
+        try:xml=ET.parse(p).getroot()
+        except ET.ParseError as e:
+            row['projection']='blocked_invalid_xml';row['xml_strict_error']=str(e);continue
         counts=collections.Counter(n.tag.rsplit('}',1)[-1] for n in xml.iter())
         row['xml_model_count']=counts['model'];row['xml_module_count']=counts['module']
         if counts['model']>1 or counts['module']>0:row['projection']='unsupported_module_semantics';continue
