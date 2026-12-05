@@ -36,3 +36,6 @@ Actualización: [03 — Diagnóstico en nueva fuente](03-diagnostico-nueva-fuent
 
 
 Actualización: [04 — Lote original, resultados](04-resultados.md). PySD 19/20 AMR, v03 finaliza 7/20; recuperación provisional P01 5/17 y drenaje 1/12. Sin nueva versión de matcher. Próxima decisión: análisis local directo del AMR.
+
+
+Actualización: [05 — AMR directo](05-resultados.md). Regresión 16/16 modelos con salida, 17/17 P01 y 12/12 drenajes; transferencia 7/7, 6/6 de cada propiedad. Control SMOOTH falla por omisión SmoothNStructure. Sin prueba de mecanismos completos ni generalización independiente.

@@ -1,0 +1,1623 @@
+[
+  {
+    "batch": "regression",
+    "pysd": "3.14.3",
+    "matcher_sha256": "9be5c01595d436adccde731642d59f473fd4af547599af4bb4e524b3b5e7f8bb",
+    "rows": [
+      {
+        "id": "D01",
+        "source": "sdmr",
+        "path": "archive 2015/01 Lecture/Vensim/Integration.mdl",
+        "blob": "67959e1711492fb13739502741ad2a0e8697618c",
+        "name": "Integration",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "ca2d25b2dd4042e1f82ca9d29088fc59748e6692deaa62eed30ff6a0090d499a",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D02",
+        "source": "sdmr",
+        "path": "archive 2015/03 Lecture/Vensim/Capital.mdl",
+        "blob": "2b3631de4ef7085af9a3daec6e2708b7c513f56d",
+        "name": "Capital",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "9ea31a0150bf2f958d679facec4582739a4f2666942c1770f8bc5d2ea8d8bf5a",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Capital",
+              "Investment",
+              "Depreciation"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Capital",
+              "Investment",
+              "Depreciation"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/50",
+            "T_effective": "1/depreciation_fraction",
+            "T_nominal": "50",
+            "coefficient": "depreciation_fraction",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D03",
+        "source": "sdmr",
+        "path": "archive 2015/03 Lecture/Vensim/Fractional Decrease.mdl",
+        "blob": "bdfdaac8072b4ca0e919c5a776a99286807f48a7",
+        "name": "Fractional Decrease",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "4420a3353e07692333f90a6c972709972d3701d1d308e58226770d82140bd237",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 1
+        },
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D04",
+        "source": "sdmr",
+        "path": "archive 2015/03 Lecture/Vensim/FractionalIncrease.mdl",
+        "blob": "5a316e5557a5f4ac969abe289ac80f24283045f9",
+        "name": "FractionalIncrease",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "591fab69d3caa8101d816d3ebb714246e96419b5c8707bf19a188b768f0a49bc",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D05",
+        "source": "sdmr",
+        "path": "archive 2015/03 Lecture/Vensim/StudentStaffModel.mdl",
+        "blob": "2346d3cf8fb57e976949c8f16ad10522829d7a02",
+        "name": "StudentStaffModel",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "b69ea0d0d15afa3e3a425287adac61117e3dc2ed2942706774d509cb8c54aad4",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 2,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 2
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "University One",
+              "Registrations One",
+              "Graduations One"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University One",
+              "Registrations One",
+              "Graduations One"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "University Two",
+              "Registrations Two",
+              "Graduations Two"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University Two",
+              "Registrations Two",
+              "Graduations Two"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D06",
+        "source": "sdmr",
+        "path": "archive 2015/03 Lecture/Vensim/University Competition.mdl",
+        "blob": "4f5d88bdb0ca957863f3fcc0ce12b7ef2b38c17b",
+        "name": "University Competition",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "d3ccffb43d45051bcbaa24b9c51fc497a254339540bfc7b147339c3e71c13f6c",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 5,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "not_constant": 4,
+          "verified_local_nominal": 4
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "University Four",
+              "Arriving Four",
+              "Exit Four"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University Four",
+              "Arriving Four",
+              "Exit Four"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "University One",
+              "Arriving One",
+              "Exit One"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University One",
+              "Arriving One",
+              "Exit One"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "University Two",
+              "Arriving Two",
+              "Exit Two"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University Two",
+              "Arriving Two",
+              "Exit Two"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D07",
+        "source": "sdmr",
+        "path": "archive 2015/04 Lecture/Vensim/High Level.mdl",
+        "blob": "a0275c1c3bd1d34dc0c2cdddd041c909f2992fae",
+        "name": "High Level",
+        "category": "incomplete_template",
+        "suite": "ingestion",
+        "sha256": "78bca91e7b93fee72b93e567f87e9e0d8438496c3ddde6d9b6af98494c00c955",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 0,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": []
+      },
+      {
+        "id": "D08",
+        "source": "sdmr",
+        "path": "archive 2015/05 Lecture/Vensim/Adjustment.mdl",
+        "blob": "98894d3594efa00754964cfac3e4d7c5e47d30fa",
+        "name": "Adjustment",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "c7672506a7d7c23f6589fdcadca8150f650c2b2289662d1a2d14cac78c7b4e4b",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D09",
+        "source": "sdmr",
+        "path": "models/03 Chapter/Vensim/01 S Shaped Growth.mdl",
+        "blob": "67a1b58712bee58c352783c3462ebea73c506b26",
+        "name": "S Shaped Growth",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "4995f146467c2e67d7e126fdb8a307036134f1ee210358032d0678ceb35ee86c",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D10",
+        "source": "sdmr",
+        "path": "models/03 Chapter/Vensim/02 Solow.mdl",
+        "blob": "4951198637c6decb25fff611e998f6d94faf1f8f",
+        "name": "Solow",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "2dea9915b4df60bba98ed8f79aef2f59810b9b1708067a0c81717686cd20f331",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Machines",
+              "Investment",
+              "Depreciation"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Machines",
+              "Investment",
+              "Depreciation"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/10",
+            "T_effective": "1/depreciation_fraction",
+            "T_nominal": "10",
+            "coefficient": "depreciation_fraction",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D11",
+        "source": "sdmr",
+        "path": "models/03 Chapter/Vensim/03 Overshoot.mdl",
+        "blob": "baf305ea1a045d000224cf02f24b117600e02da8",
+        "name": "Overshoot",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "fe60e35e72fd3b83e106e4f3e0bdbef3aa0b3886171bfe70662a5d48146eebea",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 2,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 1,
+          "unknown": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Capital",
+              "Investment",
+              "Depreciation"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Capital",
+              "Investment",
+              "Depreciation"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/20",
+            "T_effective": "1/depreciation_rate",
+            "T_nominal": "20",
+            "coefficient": "depreciation_rate",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D12",
+        "source": "sdmr",
+        "path": "models/04 Chapter/Extra Examples/FixedDelay.mdl",
+        "blob": "f9b00ec43aef66d50526cbda97509cad3554ee01",
+        "name": "FixedDelay",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "e032cf6e780a585164b371fcd776bc1bd47d66c2ba1d98f8878853d6e5914688",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {
+          "DelayFixedStructure": 1
+        },
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "unknown": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Material in Transit",
+              "Inflow",
+              "Outflow"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D13",
+        "source": "sdmr",
+        "path": "models/08 Additional/05 Retailer Beer Game/Retailer.mdl",
+        "blob": "bfdb854875b355066d926e26b94625963b019928",
+        "name": "Retailer",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "b05d4164d90133bb9cf3803c1c6bffb33990771f9f2deefe26392ceb1521d62c",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 3,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "unknown": 1,
+          "verified_local_nominal": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Stock",
+              "Acquisition Rate",
+              "Shipment Rate"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "Supply Line",
+              "Order Rate",
+              "Acquisition Rate"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Supply Line",
+              "Order Rate",
+              "Acquisition Rate"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "delivery_delay",
+            "T_nominal": "4",
+            "coefficient": "1/delivery_delay",
+            "residual": "0",
+            "domain": [
+              {
+                "predicate": "nonzero",
+                "expression": "delivery_delay"
+              }
+            ]
+          }
+        ],
+        "P01": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D14",
+        "source": "sdmr",
+        "path": "lectures/CT561/models/02 Lecture/Department Store.mdl",
+        "blob": "9c7fab8ad4e5e7932e67901193794974e2ac563d",
+        "name": "Department Store",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "a7c685fbba6e0fe2bf27036504321db0518019343ff8f9b188f51e1915287366",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "unknown": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "People in Store",
+              "Entering",
+              "Leaving"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D15",
+        "source": "sdmr",
+        "path": "models/08 Additional/03 Sensitivity Examples/WorldModel.mdl",
+        "blob": "ad33651b1fac9931b6482ec13a63445b57b1d21e",
+        "name": "WorldModel",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "ff0757c4f8454456375ebd26167bae20623dae485dd439fbd564563ad5bcd5f0",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "D16",
+        "source": "sdmr",
+        "path": "pysd2r/pysd2r_scripts/models/Energy.mdl",
+        "blob": "6f839d704d82c8a080f4fde58c4dd68218494e10",
+        "name": "Energy",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "b3d6ac7d72ac3fc2bd71e8802248ea892bc91eacb8ba0846341469622fc028cb",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {
+          "DelayStructure": 2
+        },
+        "balances": 8,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 3,
+          "unknown": 2,
+          "not_verified": 2
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Adopters AFV",
+              "AFV Adoption Rate",
+              "AFV discards"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Adopters AFV",
+              "AFV Adoption Rate",
+              "AFV discards"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/60",
+            "T_effective": "afv_life_time",
+            "T_nominal": "60",
+            "coefficient": "1/afv_life_time",
+            "residual": "0",
+            "domain": [
+              {
+                "predicate": "nonzero",
+                "expression": "afv_life_time"
+              }
+            ]
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "Adopters ICE",
+              "ICE Adoption rate",
+              "ICE discards"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Adopters ICE",
+              "ICE Adoption rate",
+              "ICE discards"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/60",
+            "T_effective": "ice_life_time",
+            "T_nominal": "60",
+            "coefficient": "1/ice_life_time",
+            "residual": "0",
+            "domain": [
+              {
+                "predicate": "nonzero",
+                "expression": "ice_life_time"
+              }
+            ]
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "Number of AFV Charging Stations",
+              "New charging stations",
+              "Discarded charging stations"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Number of AFV Charging Stations",
+              "New charging stations",
+              "Discarded charging stations"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/36",
+            "T_effective": "average_life_time_of_charging_stations",
+            "T_nominal": "36",
+            "coefficient": "1/average_life_time_of_charging_stations",
+            "residual": "0",
+            "domain": [
+              {
+                "predicate": "nonzero",
+                "expression": "average_life_time_of_charging_stations"
+              }
+            ]
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "Potential Adopters of AFV",
+              "AFV opted",
+              "AFV Adoption Rate"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "Potential Adopters of ICE",
+              "ICE opted",
+              "ICE Adoption rate"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          }
+        ],
+        "P01": {
+          "expected": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "S01",
+        "source": "sdx",
+        "path": "samples/Population/Subscripted Population Model.mdl",
+        "blob": "022e5c2bb90355f1fe159bea6f618a73fec1051d",
+        "name": "Subscripted Population",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "c553f159e186d73633992b38bef3707f7e8454651987e3c93a18e185be596fe0",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 1,
+        "abstentions": [],
+        "drain_status": {
+          "unknown": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Population",
+              "Births",
+              "Deaths"
+            ],
+            "indices": [
+              "towns"
+            ],
+            "status": "local_balance_match"
+          }
+        ]
+      },
+      {
+        "id": "S02",
+        "source": "sdx",
+        "path": "samples/bpowers-hares_and_lynxes_modules/model.xmile",
+        "blob": "9f9a7829dc81b1a4914d4555c915c30b75451331",
+        "name": "Hares and Lynxes modules",
+        "category": "published_model",
+        "suite": "ingestion",
+        "sha256": "51fc5f9013fa69cfc9d4561e873ab2fb38c54ebecd899134a2b6008cd4793063",
+        "frontend": "abort",
+        "error": "Rule 'expr_type' didn't match at '{Enter equation for ' (line 1, column 1)."
+      },
+      {
+        "id": "S03",
+        "source": "sdx",
+        "path": "tests/delay_xmile/test_delay_xmile.xmile",
+        "blob": "4e64cf3478dd20cad64a9f719487328d90464de7",
+        "name": "XMILE delay test",
+        "category": "technical_control",
+        "suite": "technical",
+        "sha256": "305c4cc7202be546f858edb226f508a71d4f1226d8f7a104d7897329a8ce6eec",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {
+          "DelayFixedStructure": 5
+        },
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "S04",
+        "source": "sdx",
+        "path": "tests/smooth_and_stock/test_smooth_and_stock.xmile",
+        "blob": "f6f0f2454af62aa8d19fea7d3674b3336019f1a8",
+        "name": "XMILE smooth test",
+        "category": "technical_control",
+        "suite": "ingestion",
+        "sha256": "60e9933ab52f88842ee66ba859a7f6c7cac2c5292852f416c2f80155fe952233",
+        "frontend": "ok",
+        "matcher": "blocked_invalid_xml",
+        "error": "unbound prefix: line 2, column 4"
+      }
+    ],
+    "published": {
+      "files": 16,
+      "frontend_ok": 16,
+      "matcher_ok": 16,
+      "P01": {
+        "expected": 17,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 17
+      },
+      "local_drain": {
+        "expected": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 12
+      }
+    },
+    "technical": {
+      "files": 1,
+      "frontend_ok": 1,
+      "matcher_ok": 1,
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      }
+    },
+    "ingestion": {
+      "files": 3,
+      "frontend_ok": 2,
+      "matcher_ok": 1,
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      }
+    }
+  },
+  {
+    "batch": "transfer",
+    "pysd": "3.14.3",
+    "matcher_sha256": "9be5c01595d436adccde731642d59f473fd4af547599af4bb4e524b3b5e7f8bb",
+    "rows": [
+      {
+        "id": "N01",
+        "source": "sdmr",
+        "path": "model analysis/loop impact/Buildings LI All.mdl",
+        "blob": "9d69b36824af63a2a0a79c4c3d6287ed3d3d5b46",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "640d84d0942136f491c12c65b9d6e0e203b65ab2f3012c4c02772fa54bfad479",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {
+          "SmoothStructure": 3
+        },
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Business Structures",
+              "Business Construction",
+              "Business Demolition"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Business Structures",
+              "Business Construction",
+              "Business Demolition"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/20",
+            "T_effective": "1/normal_business_demolition_rate",
+            "T_nominal": "20",
+            "coefficient": "normal_business_demolition_rate",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N02",
+        "source": "sdmr",
+        "path": "tidyverse/sdr_paper2/vensim/BusinessStructures.mdl",
+        "blob": "12bfe8138ca71544119e2300ddef70dff718ceb9",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "bed06a066fc5943fce1551d5364bb341977cc980dde137c91ecdd346ec5fb261",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 1
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Business Structures",
+              "Business Construction",
+              "Business Demolition"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Business Structures",
+              "Business Construction",
+              "Business Demolition"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/100",
+            "T_effective": "1/demolition_fraction",
+            "T_nominal": "100",
+            "coefficient": "demolition_fraction",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N03",
+        "source": "sdmr",
+        "path": "pysd2r/pysd2r_scripts/models/Population.mdl",
+        "blob": "201c7f4eed6e4f67c8a44fc9037c62bd97c9cd8b",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "f18bd5e173b6eafaef16c4d7f39306822e5df5b99dbafb2da913d015e1d0f700",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N04",
+        "source": "sdmr",
+        "path": "pysd2r/pysd2r_scripts/models/TimeSeriesTest.mdl",
+        "blob": "567ea62b382faee07872102cd6330d882c2763fb",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "7ee0d56f4ff9fabb44969b4c4587390b0a5f2443e75f89616bf56519b0104c08",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N05",
+        "source": "sdmr",
+        "path": "models/08 Additional/04 School Closures/School Closure Initial Model.mdl",
+        "blob": "cc562b6801f23271ed5e0d4fdf431bf8cb542144",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "770ba0f9b2c16273457c46a43c1ea868967b622d8dfdbf57fa2b7c849c15774b",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 7,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 2,
+          "not_verified": 2
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "Ia",
+              "AIR",
+              "ARR"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Ia",
+              "AIR",
+              "ARR"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/2",
+            "T_effective": "rd",
+            "T_nominal": "2",
+            "coefficient": "1/rd",
+            "residual": "0",
+            "domain": [
+              {
+                "predicate": "nonzero",
+                "expression": "rd"
+              }
+            ]
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "Iy",
+              "YIR",
+              "YRR"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "Iy",
+              "YIR",
+              "YRR"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/2",
+            "T_effective": "rd",
+            "T_nominal": "2",
+            "coefficient": "1/rd",
+            "residual": "0",
+            "domain": [
+              {
+                "predicate": "nonzero",
+                "expression": "rd"
+              }
+            ]
+          }
+        ],
+        "P01": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N06",
+        "source": "sdmr",
+        "path": "archive 2015/05 Lecture/Vensim/UniversityModelTwo.mdl",
+        "blob": "503213d744603835dd6b578f344f8328030eddd9",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "f42964f185d6d8f320485f691b488b088619451f79fe3cdc1e3068e57717b6be",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 4,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {
+          "verified_local_nominal": 2
+        },
+        "matches": [
+          {
+            "pattern": "P01",
+            "roles": [
+              "University One",
+              "Registrations One",
+              "Graduations One"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University One",
+              "Registrations One",
+              "Graduations One"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          },
+          {
+            "pattern": "P01",
+            "roles": [
+              "University Two",
+              "Registrations Two",
+              "Graduations Two"
+            ],
+            "indices": [],
+            "status": "local_balance_match"
+          },
+          {
+            "pattern": "local_drain",
+            "roles": [
+              "University Two",
+              "Registrations Two",
+              "Graduations Two"
+            ],
+            "indices": [],
+            "status": "verified_local_nominal",
+            "coefficient_nominal": "1/4",
+            "T_effective": "4",
+            "T_nominal": "4",
+            "coefficient": "1/4",
+            "residual": "0",
+            "domain": []
+          }
+        ],
+        "P01": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N07",
+        "source": "sdmr",
+        "path": "reader/Models/07 Adjustment/SMS.mdl",
+        "blob": "173895941659ba65eb6ac9e8246953f8102af0ee",
+        "category": "published_model",
+        "suite": "published",
+        "sha256": "64f40bb5c989a8ee9fecec5f54affc6f8659c6cc4a42a9c0f0143329d2256750",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {},
+        "balances": 1,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "id": "N08",
+        "source": "sdx",
+        "path": "tests/smooth/test_smooth.mdl",
+        "blob": "d134d780b147ef4aa97570bf7f58a5aab91905b6",
+        "category": "technical_control",
+        "native_expected": {
+          "SmoothStructure": 5
+        },
+        "suite": "technical",
+        "sha256": "6a2643a09bd2c4e241f848ed46915c56a6d019823e5de3075444c4dd16c41a69",
+        "frontend": "ok",
+        "matcher": "ok",
+        "native": {
+          "SmoothStructure": 4
+        },
+        "balances": 0,
+        "indexed_balances": 0,
+        "abstentions": [],
+        "drain_status": {},
+        "matches": [],
+        "P01": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "local_drain": {
+          "expected": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "missing": [],
+          "unexpected": []
+        },
+        "native_control_pass": false
+      }
+    ],
+    "published": {
+      "files": 7,
+      "frontend_ok": 7,
+      "matcher_ok": 7,
+      "P01": {
+        "expected": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 6
+      },
+      "local_drain": {
+        "expected": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 6
+      }
+    },
+    "technical": {
+      "files": 1,
+      "frontend_ok": 1,
+      "matcher_ok": 1,
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      }
+    },
+    "ingestion": {
+      "files": 0,
+      "frontend_ok": 0,
+      "matcher_ok": 0,
+      "P01": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      },
+      "local_drain": {
+        "expected": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "pipeline_expected": 0
+      }
+    }
+  }
+]
