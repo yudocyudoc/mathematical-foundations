@@ -26,4 +26,4 @@ No entrenar encoders en Fase 0. No fijar 90% F1 como umbral universal: los crite
 Reutilizar MF-0001/MF-02 como insumos de ingeniería, no como evidencia de éxito de matching. Las discrepancias de simulación de MF-02B se mantienen pendientes de diagnóstico donde sean relevantes. No se requiere volver a simular todo para un primer matcher, pero no afirmar equivalencia dinámica no comprobada.
 
 ## Estado
-Pendiente: fuentes de patrones, selección de modelos, IR validado, referencia anotada, matcher y resultados. Ningún experimento nuevo ejecutado.
+Inspección inicial realizada: cinco patrones documentados de Hines v2.03 y siete modelos públicos revisados manualmente. Ver [01 — Inspección inicial](01-inspeccion-inicial.md). Las correspondencias son provisionales, no gold. Pendientes: revisión de diagramas originales, IR validado, referencia de roles independiente, matcher y resultados. Ningún experimento de matching nuevo ejecutado.
