@@ -12,6 +12,8 @@ Experimentos mínimos independientes, inspirados en la especificación de implem
 | 04 Dinámica | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/04_dinamica_clientes.ipynb) | ¿Qué queda después de retirar una intervención? |
 | 05 Información | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/05_valor_informacion.ipynb) | ¿Cuándo vale pagar una medición antes de ensayar? |
 
+| 06 Cafetería mínima: ASDM y BPTK-Py | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/06_cafeteria_asdm_bptk.ipynb) | ¿Qué cambia al reforzar caja o barra y al cambiar de simulador? |
+
 Abrir el 03 primero si interesa el cambio de estrategia. Seleccionar runtime Python CPU y ejecutar todas las celdas. Modificar parámetros en las celdas iniciales y repetir. Dependencias: NumPy, SciPy, Matplotlib. Los cuadernos se guardan sin salidas para que cada ejecución sea reproducible. Si esta rama se elimina tras fusionar, sustituir su nombre por main en los enlaces.
 
 ## Resultados de referencia (ejemplos fabricados, no banco de negocios)
@@ -21,6 +23,8 @@ Abrir el 03 primero si interesa el cambio de estrategia. Seleccionar runtime Pyt
 - 03: compromiso completo G=4564, D=4505, no admisible con L=2500; etapa de 12 días G=7662, D=922 y peor etapa=1620, admisible en el mundo sintético. La precisión de señal es fija por construcción, no demuestra potencia estadística a 12 días.
 - 04: pérdida inicial de 1591 y arrastre de 6555 tras retirar. Sin respuesta de clientes, el arrastre es cero. No se verifica ninguna magnitud de retorno real.
 - 05: triaje seguido de prueba condicional vale 60.925 netos, frente a 25.25 de probar directamente. Contraejemplo al invariante de Blackwell con compuerta posterior obligatoria: 70 cae a 42.5 sin costo de medición; no contradice el teorema clásico de conjunto fijo.
+
+- 06: dos motores ejecutan los mismos niveles y flujos. Con parámetros de demostración, reforzar caja cambia los pedidos pendientes de 30.66 a 43.27, y las entregas de 88.62 a 88.63. Se incluye diagrama de niveles y flujos, grafo causal derivado de ASDM con signos anotados, comparación de cuatro escenarios, conservación, demanda cero y refinamiento de paso temporal. ASDM 0.7.2 y BPTK-Py 3.4.2 fueron ejecutados localmente; las aserciones pasaron. El cuaderno instala estas versiones en Colab. No es calibración de una cafetería real.
 
 ## Verificación y alcance
 
