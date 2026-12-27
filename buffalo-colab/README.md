@@ -11,8 +11,8 @@ Experimentos mínimos independientes, inspirados en la especificación de implem
 | 03 Intervención | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/03_intervencion_secuencial.ipynb) | ¿Cuándo una etapa reversible supera al compromiso? |
 | 04 Dinámica | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/04_dinamica_clientes.ipynb) | ¿Qué queda después de retirar una intervención? |
 | 05 Información | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/05_valor_informacion.ipynb) | ¿Cuándo vale pagar una medición antes de ensayar? |
-
 | 06 Cafetería mínima: ASDM y BPTK-Py | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/06_cafeteria_asdm_bptk.ipynb) | ¿Qué cambia al reforzar caja o barra y al cambiar de simulador? |
+| 07 Cafetería mínima: validación con PySimlin | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/07_simlin_validacion.ipynb) | ¿Qué errores detecta el validador nativo y cuáles requieren hipótesis de dominio? |
 
 Abrir el 03 primero si interesa el cambio de estrategia. Seleccionar runtime Python CPU y ejecutar todas las celdas. Modificar parámetros en las celdas iniciales y repetir. Dependencias: NumPy, SciPy, Matplotlib. Los cuadernos se guardan sin salidas para que cada ejecución sea reproducible. Si esta rama se elimina tras fusionar, sustituir su nombre por main en los enlaces.
 
@@ -25,6 +25,8 @@ Abrir el 03 primero si interesa el cambio de estrategia. Seleccionar runtime Pyt
 - 05: triaje seguido de prueba condicional vale 60.925 netos, frente a 25.25 de probar directamente. Contraejemplo al invariante de Blackwell con compuerta posterior obligatoria: 70 cae a 42.5 sin costo de medición; no contradice el teorema clásico de conjunto fijo.
 
 - 06: dos motores ejecutan los mismos niveles y flujos. Con parámetros de demostración, reforzar caja cambia los pedidos pendientes de 30.66 a 43.27, y las entregas de 88.62 a 88.63. Se incluye diagrama de niveles y flujos, grafo causal derivado de ASDM con signos anotados, comparación de cuatro escenarios, conservación, demanda cero y refinamiento de paso temporal. ASDM 0.7.2 y BPTK-Py 3.4.2 fueron ejecutados localmente; las aserciones pasaron. El cuaderno instala estas versiones en Colab. No es calibración de una cafetería real.
+
+- 07: PySimlin 0.8.5 generó el diagrama nativo, rechazó 5 de 9 mutaciones (referencias, unidades y ciclo algebraico); las 4 restantes fueron detectadas por comprobaciones explícitas del ejemplo. Los dos controles válidos y la reimportación XMILE pasaron. Ejecutado con Python 3.13.5, pandas 2.2.3 y NumPy 2.4.6; no se ejecutó en un kernel real de Colab.
 
 ## Verificación y alcance
 
