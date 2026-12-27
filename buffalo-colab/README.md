@@ -13,6 +13,7 @@ Experimentos mínimos independientes, inspirados en la especificación de implem
 | 05 Información | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/05_valor_informacion.ipynb) | ¿Cuándo vale pagar una medición antes de ensayar? |
 | 06 Cafetería mínima: ASDM y BPTK-Py | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/06_cafeteria_asdm_bptk.ipynb) | ¿Qué cambia al reforzar caja o barra y al cambiar de simulador? |
 | 07 Cafetería mínima: validación con PySimlin | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/07_simlin_validacion.ipynb) | ¿Qué errores detecta el validador nativo y cuáles requieren hipótesis de dominio? |
+| 08 Cafetería mínima: OpenModelica y SystemDynamics | [Colab](https://colab.research.google.com/github/yudocyudoc/mathematical-foundations/blob/experimentos/buffalo-math-colab/buffalo-colab/08_openmodelica_validacion.ipynb) | ¿Qué verifica un compilador de ecuaciones y qué mecanismos pueden reutilizarse? |
 
 Abrir el 03 primero si interesa el cambio de estrategia. Seleccionar runtime Python CPU y ejecutar todas las celdas. Modificar parámetros en las celdas iniciales y repetir. Dependencias: NumPy, SciPy, Matplotlib. Los cuadernos se guardan sin salidas para que cada ejecución sea reproducible. Si esta rama se elimina tras fusionar, sustituir su nombre por main en los enlaces.
 
@@ -27,6 +28,8 @@ Abrir el 03 primero si interesa el cambio de estrategia. Seleccionar runtime Pyt
 - 06: dos motores ejecutan los mismos niveles y flujos. Con parámetros de demostración, reforzar caja cambia los pedidos pendientes de 30.66 a 43.27, y las entregas de 88.62 a 88.63. Se incluye diagrama de niveles y flujos, grafo causal derivado de ASDM con signos anotados, comparación de cuatro escenarios, conservación, demanda cero y refinamiento de paso temporal. ASDM 0.7.2 y BPTK-Py 3.4.2 fueron ejecutados localmente; las aserciones pasaron. El cuaderno instala estas versiones en Colab. No es calibración de una cafetería real.
 
 - 07: PySimlin 0.8.5 generó el diagrama nativo, rechazó 5 de 9 mutaciones (referencias, unidades y ciclo algebraico); las 4 restantes fueron detectadas por comprobaciones explícitas del ejemplo. Los dos controles válidos y la reimportación XMILE pasaron. Ejecutado con Python 3.13.5, pandas 2.2.3 y NumPy 2.4.6; no se ejecutó en un kernel real de Colab.
+
+- 08: OpenModelica 1.28.0 rechazó cinco de once mutaciones, emitió una advertencia dimensional pero simuló ese caso, y no detectó cinco errores semánticos sin comprobaciones adicionales. Los bloques SystemDynamics 2.1.2 reproducen las ecuaciones directas; base 30.655 pedidos pendientes, reforzar caja 43.265, reforzar barra 2.000. Se ejecutaron todas las celdas científicas localmente con compilador y bibliotecas preinstalados; la instalación apt del cuaderno en Colab queda por verificar. La vista Graphviz muestra conexiones extraídas del compilador, no un CLD completo ni un render nativo OMEdit.
 
 ## Verificación y alcance
 
